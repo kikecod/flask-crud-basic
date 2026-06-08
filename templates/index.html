@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipos</title>
+</head>
+<body>
+    <h1>Lista de Equipos</h1>
+    <a href="/crear">+ Nuevo Equipo</a>
+
+    <table border="1" >
+        <thead style="color: rgb(58, 124, 211);"> 
+            <tr>
+                <th>ID</th>
+                <!--<th>Numero Serie</th>-->
+                <th>Descripcion</th>
+                <th>Costo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody style="color: rgb(18, 14, 73);">
+            {% for e in equipos %}
+            <tr>
+                <td>{{ e.id }}</td>
+                <!---<td>{{ e.numero_serie }}</td> --->
+                <td>{{ e.descripcion }}</td>
+                <td>{{ e.costo }}</td>
+                <td>
+                    <a href="/editar/{{ e.id }}">Editar</a>
+                    <a href="/elimnar/{{ e.id }}" onclick="return confirm('Quieres eliminar a {{ e.descripcion }}')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+</body>
+</html>

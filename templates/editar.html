@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar un equipò</title>
+</head>
+<body>
+    <h2>Edita el equipo {{ equipo.descripcion }}</h2>
+    <form action="/editar/{{ equipo.id }}" method="POST">
+        
+        <label for="">Descripcion:</label>
+        <input type="text" name="descripcion" value="{{ equipo.descripcion }}"><br>
+        <label for="">Costo:</label>
+        <input type="number" name="costo" value="{{ equipo.costo }}" ><br><br>
+
+        <button type="submit">Actualizar</button>
+        <a href="/">Cancelar</a>
+    </form>
+</body>
+</html>
